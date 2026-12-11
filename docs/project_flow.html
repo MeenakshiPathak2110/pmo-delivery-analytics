@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMO analytics project flow</title>
+<meta name="claude:search" content="A visual walkthrough of a SQL and Power BI portfolio project on PMO delivery and revenue analytics. Click each stage of the pipeline, from raw CSV files through MySQL cleaning and analysis to a Power BI dashboard and GitHub, to see what happens there. Includes the data model, the ten business questions, dashboard page layouts and key findings as bar charts. Looks like a newspaper explainer page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5a6670,#9fb0bb);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7cc0e0);--panel:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#cfd8dd,#2c3d47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:44px 0;border-top:1px solid var(--rule)}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 22px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 10px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;margin-bottom:18px}
+h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+header p{font-size:18px;color:var(--mute);max-width:64ch;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.kpis div{padding:14px 16px 14px 0;border-right:1px solid var(--rule);margin-right:16px}
+.kpis div:last-child{border-right:0}
+.kpis b{display:block;font:600 clamp(26px,3vw,34px)/1.1 "Source Serif 4",Georgia,serif}
+.kpis b.hot{color:var(--red)}
+.kpis span{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<header class="wrap">
+  <span class="tab">Portfolio project · SQL + Power BI</span>
+  <h1>From messy timesheets to a billing decision: how the project works</h1>
+  <p>Data about 8 engineering projects goes through MySQL, where it's cleaned and analysed, and then into a Power BI dashboard. The dashboard answers one question a PMO lead cares about: are we billing for all the work we deliver?</p>
+  <div class="kpis">
+    <div><b>$1.68M</b><span>Revenue earned (work done)</span></div>
+    <div><b>$1.44M</b><span>Revenue billed (invoiced)</span></div>
+    <div><b class="hot">$242K</b><span>Unbilled revenue · 14.4%</span></div>
+    <div><b>89.5%</b><span>Resource utilization</span></div>
+    <div><b class="hot">38%</b><span>Milestones on time</span></div>
+  </div>
+  <p class="note">All figures come from the project's synthetic (made-up) dataset.</p>
+</header>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:8px}
+.st{position:relative;background:var(--panel);border:0;border-top:4px solid var(--slate);color:var(--ink);text-align:left;padding:14px 12px 16px;font:inherit;cursor:pointer;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.st:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.st[aria-selected=true]{border-top-color:var(--red);background:var(--ink);color:var(--bg)}
+.st small{font-size:13px;font-weight:600;color:var(--slate)}
+.st[aria-selected=true] small{color:var(--bg);opacity:.75}
+.st strong{font:600 19px/1.15 "Source Serif 4",Georgia,serif}
+.st span{font-size:13px;line-height:1.4;opacity:.85}
+.st:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--red);z-index:1}
+.tool{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0;font-size:13px}
+.tool i{font-style:normal;padding:3px 10px;border:1px solid var(--rule)}
+.tool i.s{background:var(--slate);color:#fff;border-color:var(--slate)}
+.tool i.p{background:#f2c811;color:#121212;border-color:#f2c811}
+.detail{margin-top:18px;background:var(--panel);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:0}
+.detail>div{padding:20px 22px;border-right:1px solid var(--rule)}
+.detail>div:last-child{border-right:0}
+.detail h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--red)}
+.detail p,.detail ul{margin:0;font-size:15px}
+.detail ul{padding-left:18px}
+.detail code{font-size:13px;background:var(--bg);padding:1px 5px}
+@media(max-width:980px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}.detail{grid-template-columns:minmax(0,1fr)}.detail>div{border-right:0;border-bottom:1px solid var(--rule)}}
+</style>
+<section class="wrap" style="border-top:0;padding-top:30px">
+  <h2>The pipeline, in seven stages</h2>
+  <p class="lede">Click a stage to see what goes in, what happens and what comes out. Stages 2–4 happen in SQL and 5–6 in Power BI.</p>
+  <div class="tool"><i class="s">SQL · MySQL Workbench</i><i class="p">Power BI Desktop</i><i>GitHub</i></div>
+  <div class="flow" id="flow" role="tablist" aria-label="Project stages"></div>
+  <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<style>
+figure{margin:0}
+.model svg{width:100%;height:auto;max-width:900px;display:block;color:var(--ink)}
+.model text{font:13px Inter,system-ui,sans-serif;fill:currentColor}
+.model .t{font-weight:700;font-size:15px}
+.model .e{fill:var(--mute);font-size:12px}
+figcaption{font-size:14px;color:var(--mute);margin-top:10px;max-width:70ch}
+</style>
+<section class="wrap model">
+  <h2>Timesheets sit in the middle of the data</h2>
+  <p class="lede">The 6 tables are linked by IDs. Hours × rates from timesheets give earned revenue, and invoices give billed revenue. The gap between them is unbilled revenue (UBR).</p>
+  <figure>
+    <svg viewBox="0 0 880 330" role="img" aria-label="Data model: resources and projects link to timesheets; projects link to milestones, invoices and the RAID log">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="190" y1="165" x2="300" y2="165" marker-end="url(#ar)"/>
+        <line x1="470" y1="165" x2="560" y2="165" marker-start="url(#ar)"/>
+        <path d="M710 140 C 740 90, 740 60, 760 60" marker-end="url(#ar)"/>
+        <line x1="710" y1="165" x2="756" y2="165" marker-end="url(#ar)"/>
+        <path d="M710 190 C 740 240, 740 270, 760 270" marker-end="url(#ar)"/>
+      </g>
+      <g>
+        <rect x="20" y="120" width="170" height="90" fill="var(--panel)" stroke="currentColor"/>
+        <text class="t" x="105" y="150" text-anchor="middle">resources</text>
+        <text x="105" y="172" text-anchor="middle">40 people</text>
+        <text x="105" y="192" text-anchor="middle" class="e">bill rate · cost rate</text>
+
+        <rect x="300" y="105" width="170" height="120" fill="var(--red)" stroke="var(--red)"/>
+        <text class="t" x="385" y="140" text-anchor="middle" style="fill:#fff">timesheets</text>
+        <text x="385" y="164" text-anchor="middle" style="fill:#fff">396 rows → 390</text>
+        <text x="385" y="186" text-anchor="middle" style="fill:#fff;font-size:12px">hours · billable flag</text>
+        <text x="385" y="206" text-anchor="middle" style="fill:#fff;font-size:12px">6 bad rows cleaned</text>
+
+        <rect x="560" y="120" width="150" height="90" fill="var(--panel)" stroke="currentColor"/>
+        <text class="t" x="635" y="150" text-anchor="middle">projects</text>
+        <text x="635" y="172" text-anchor="middle">8 projects</text>
+        <text x="635" y="192" text-anchor="middle" class="e">client · PM · contract</text>
+
+        <rect x="760" y="35" width="110" height="50" fill="var(--panel)" stroke="currentColor"/>
+        <text class="t" x="815" y="58" text-anchor="middle">milestones</text>
+        <text x="815" y="76" text-anchor="middle" class="e">planned vs actual</text>
+        <rect x="760" y="140" width="110" height="50" fill="var(--panel)" stroke="currentColor"/>
+        <text class="t" x="815" y="163" text-anchor="middle">invoices</text>
+        <text x="815" y="181" text-anchor="middle" class="e">billed · paid?</text>
+        <rect x="760" y="245" width="110" height="50" fill="var(--panel)" stroke="currentColor"/>
+        <text class="t" x="815" y="268" text-anchor="middle">raid_log</text>
+        <text x="815" y="286" text-anchor="middle" class="e">risks · issues</text>
+      </g>
+      <text x="245" y="155" text-anchor="middle" class="e">who logged</text>
+      <text x="515" y="155" text-anchor="middle" class="e">on which</text>
+      <text x="385" y="262" text-anchor="middle" class="e">hours × bill rate = earned revenue</text>
+      <text x="385" y="282" text-anchor="middle" class="e">earned − invoices = UBR</text>
+    </svg>
+    <figcaption>Every arrow is a JOIN in SQL and a relationship in the Power BI model. A shared Months table (not drawn) lets one month slicer filter both timesheets and invoices.</figcaption>
+  </figure>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
+td b{font-weight:600}
+.pg{display:inline-block;font-size:13px;padding:1px 8px;background:var(--panel)}
+.sk{color:var(--slate);font-weight:500}
+</style>
+<section class="wrap">
+  <h2>Ten business questions, each tied to a SQL skill and a dashboard page</h2>
+  <p class="lede">This is the heart of the project. Every query in <code>04_business_analysis.sql</code> answers a question a PMO lead would ask, and each answer becomes a visual.</p>
+  <table class="stack"><thead><tr><th>Question</th><th>SQL skill shown</th><th>Answer</th><th>Dashboard page</th></tr></thead><tbody id="qs"></tbody></table>
+</section>
+
+<style>
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.pages article{background:var(--panel);padding:16px}
+.pages h3{margin:0 0 10px;font:600 18px/1.2 "Source Serif 4",Georgia,serif}
+.wf{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;aspect-ratio:16/10;background:var(--bg);padding:6px;border:1px solid var(--rule)}
+.wf div{background:var(--panel);border:1px solid var(--rule);font-size:11px;line-height:1.2;padding:3px 4px;color:var(--mute);overflow:hidden}
+.wf .k{background:var(--slate);color:#fff;border-color:var(--slate)}
+.wf .r{background:var(--red);color:#fff;border-color:var(--red)}
+.pages p{font-size:14px;margin:10px 0 0;color:var(--mute)}
+</style>
+<section class="wrap">
+  <h2>What the four dashboard pages will look like</h2>
+  <p class="lede">These are layout sketches of what you'll build by following the Power BI guide. Blue blocks are KPI cards and red blocks are where the most important findings show up.</p>
+  <div class="pages" id="pages"></div>
+</section>
+
+<style>
+.charts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
+.charts h3{margin:0 0 4px;font:600 20px/1.2 "Source Serif 4",Georgia,serif}
+.charts .sub{font-size:14px;color:var(--mute);margin:0 0 14px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px;margin:5px 0}
+.bars{display:grid;gap:2px}
+.bars i{display:block;height:9px}
+.bars .a{background:var(--slate)}
+.bars .b{background:var(--mute);opacity:.55}
+.row.hot .b{background:var(--red);opacity:1}
+.row em{font-style:normal;text-align:right;color:var(--mute)}
+.row.hot em{color:var(--red);font-weight:600}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.lg i{display:inline-block;width:12px;height:9px;margin-right:5px}
+.prow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.prow i{display:block;height:14px;background:var(--slate)}
+.prow.top i{background:var(--red)}
+.prow b{text-align:right;font-weight:600}
+@media(max-width:820px){.charts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap">
+  <h2>What the analysis finds: billing fell behind in November and December</h2>
+  <p class="lede">These are the two charts your interview story is built on, using the same numbers the SQL queries return.</p>
+  <div class="charts">
+    <div>
+      <h3>Earned vs billed, by month (2025)</h3>
+      <p class="sub">The right column is the unbilled gap. In Nov–Dec the gap jumps to $57K–69K a month, so 52% of all UBR comes from those two months.</p>
+      <div class="lg"><span><i style="background:var(--slate)"></i>Earned</span><span><i style="background:var(--mute);opacity:.55"></i>Billed</span></div>
+      <div id="months"></div>
+    </div>
+    <div>
+      <h3>Unbilled share by project</h3>
+      <p class="sub">UBR as a % of earned revenue. Post-Silicon Debug Tools should be invoiced first.</p>
+      <div id="proj"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.path div{padding:16px 16px 6px 0;border-right:1px solid var(--rule);margin-right:16px}
+.path div:last-child{border-right:0}
+.path b{display:block;font:600 19px/1.2 "Source Serif 4",Georgia,serif}
+.path em{font-style:normal;font-size:13px;color:var(--red);font-weight:600}
+.path p{font-size:14px;margin:6px 0 0}
+.res{margin-top:26px;background:var(--ink);color:var(--bg);padding:22px 24px}
+.res h3{margin:0 0 8px;font:600 20px/1.2 "Source Serif 4",Georgia,serif}
+.res ul{margin:0;padding-left:18px;font-size:15px}
+.res li{margin:6px 0}
+footer{padding:26px 0 40px;font-size:13px;color:var(--mute)}
+@media(max-width:820px){.path{grid-template-columns:minmax(0,1fr)}.path div{border-right:0;border-bottom:1px solid var(--rule);margin-right:0}}
+</style>
+<section class="wrap">
+  <h2>Your path from this folder to your resume</h2>
+  <p class="lede">About six hours in total, spread over a weekend.</p>
+  <div class="path">
+    <div><em>1 hour</em><b>Run the SQL</b><p>Install MySQL Workbench and run files 01–05. Read every query result.</p></div>
+    <div><em>3–4 hours</em><b>Build Power BI</b><p>Follow the build guide. Match the "check your numbers" table.</p></div>
+    <div><em>30 min</em><b>Upload to GitHub</b><p>Create a public repo, drag in the folder, add 4 screenshots and pin it.</p></div>
+    <div><em>20 min</em><b>Update your resume</b><p>Add your GitHub link to the header and a Projects section above Education.</p></div>
+    <div><em>30 min</em><b>Practise the pitch</b><p>Learn the 60-second story and the 8 interview questions.</p></div>
+  </div>
+  <div class="res">
+    <h3>What it proves to a recruiter</h3>
+    <ul>
+      <li>SQL beyond basics: CTEs, window functions (ROW_NUMBER, RANK, LAG, running totals) and views</li>
+      <li>Data cleaning: you found and fixed nulls, negatives and duplicates</li>
+      <li>Power BI end to end: Power Query, data modelling, 15 DAX measures and 4 pages</li>
+      <li>Business sense: UBR, utilization and milestone slippage, which are the metrics you already track at work</li>
+    </ul>
+  </div>
+</section>
+<footer class="wrap">PMO Delivery &amp; Revenue Analytics · synthetic data · built with MySQL and Power BI</footer>
+
+<script>
+{
+const stages=[
+ {t:"Raw data",k:"Input",s:"6 CSV files",in:"Nothing. This is where it starts.",do:"Made-up data for 8 projects, 40 people and 12 months of 2025. Timesheets contain 6 deliberately bad rows: 2 blank, 1 negative and 3 duplicate.",out:"<code>data/*.csv</code>: projects, resources, timesheets, milestones, invoices, raid_log"},
+ {t:"Build the database",k:"SQL",s:"Tables + keys",in:"The 6 CSV files",do:"Create the <code>pmo_analytics</code> database and 6 tables with primary and foreign keys, then load every row with INSERT statements.",out:"<code>01_create_tables.sql</code>, <code>02_insert_data.sql</code>. Check: 396 timesheet rows."},
+ {t:"Clean the data",k:"SQL",s:"Quality checks",in:"Raw tables in MySQL",do:"Run 5 checks (row counts, NULL hours, negative hours, duplicates, orphan IDs), then use ROW_NUMBER() to keep one copy of each duplicate.",out:"<code>vw_timesheets_clean</code>: 390 good rows, 6 removed"},
+ {t:"Analyse in SQL",k:"SQL",s:"10 questions",in:"Clean view and the other tables",do:"Answer 10 business questions with JOINs, CASE, CTEs, RANK, LAG and running totals. Then create 3 views ready for reporting.",out:"<code>04_business_analysis.sql</code>, <code>05_views_for_powerbi.sql</code>"},
+ {t:"Model in Power BI",k:"Power BI",s:"Clean, relate, measure",in:"The CSV files (or the MySQL views)",do:"Clean in Power Query (same 6 bad rows), add a Months table, draw 7 relationships and write 15 DAX measures such as Earned Revenue, UBR and On-Time %.",out:"Cards that match the SQL: $1,677,612 earned and $241,995 UBR"},
+ {t:"Build the dashboard",k:"Power BI",s:"4 pages",in:"The data model and measures",do:"Build 4 pages: Executive Overview, Revenue & UBR, Resources and Delivery & Risks. Add slicers, conditional formatting and page buttons.",out:"<code>PMO_Delivery_Analytics.pbix</code> and 4 screenshots in <code>images/</code>"},
+ {t:"Share it",k:"Output",s:"GitHub + resume",in:"Everything above",do:"Upload the folder to a public GitHub repo, where the README shows the screenshots and insights. Then add the link and 3 bullets to your resume and LinkedIn.",out:"<code>github.com/&lt;you&gt;/pmo-delivery-analytics</code> and an interview story"}
+];
+const flow=document.getElementById('flow'),det=document.getElementById('detail');
+flow.innerHTML=stages.map((s,i)=>`<button class="st" role="tab" id="st${i}" aria-selected="false"><small>${s.k}</small><strong>${s.t}</strong><span>${s.s}</span></button>`).join('');
+const btns=[...flow.querySelectorAll('.st')];
+function pick(i){btns.forEach((b,j)=>b.setAttribute('aria-selected',j===i));const s=stages[i];det.innerHTML=`<div><h3>What happens</h3><p>${s.do}</p></div><div><h3>Goes in</h3><p>${s.in}</p></div><div><h3>Comes out</h3><p>${s.out}</p></div>`}
+btns.forEach((b,i)=>{b.addEventListener('click',()=>pick(i));b.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n!==null&&btns[n]){btns[n].focus();pick(n)}})});
+pick(0);
+
+const qs=[
+ ["Headline KPIs: hours, earned, billed","JOIN, SUM, CASE, subquery","$1.68M earned vs $1.44M billed","Overview"],
+ ["Margin by project","Multi-table JOIN, GROUP BY","20.8% to 32.3%","Revenue & UBR"],
+ ["Unbilled revenue by project","CTE (WITH), LEFT JOIN, COALESCE","Post-Silicon Debug Tools is 24.7% unbilled","Revenue & UBR"],
+ ["Monthly trend and running UBR","LAG(), SUM() OVER","UBR jumps in Nov–Dec","Overview"],
+ ["Who is below 85% utilization?","CASE flags, aggregation","15 of 40 people","Resources"],
+ ["Utilization by role","GROUP BY on a dimension","Coordinators lowest at 82.9%","Resources"],
+ ["Milestone on-time %","Conditional aggregation","38% on time overall","Delivery & Risks"],
+ ["Most delayed milestones per PM","RANK() with PARTITION BY","Up to 30 days late","Delivery & Risks"],
+ ["Open high-severity risks","CASE pivot, HAVING","2 open high risks","Delivery & Risks"],
+ ["Pending and overdue money","Filtered sums by client","$115K overdue, 62% from one client","Revenue & UBR"]
+];
+document.getElementById('qs').innerHTML=qs.map(q=>`<tr><td><b>${q[0]}</b></td><td class="sk">${q[1]}</td><td>${q[2]}</td><td><span class="pg">${q[3]}</span></td></tr>`).join('');
+
+const pages=[
+ {t:"Executive Overview",d:"Six KPI cards, earned vs billed over time and UBR by project.",g:[["Client slicer",2,"",1],["Unit slicer",2,"",1],["Month slicer",2,"",1],["Earned",1,"k",1],["Billed",1,"k",1],["UBR",1,"r",1],["Util %",1,"k",1],["On-time",1,"k",1],["Overdue",1,"r",1],["Earned vs billed line",4,"",2],["UBR by project",2,"r",2]]},
+ {t:"Revenue & UBR",d:"Cumulative UBR, project table with red flags above 15%, payment status donut.",g:[["Cumulative UBR by month",4,"r",2],["Payment status",2,"",2],["Project table: earned, billed, UBR %, margin %",4,"",2],["Overdue by client",2,"r",2]]},
+ {t:"Resources & Utilization",d:"Utilization by role and a people table flagged red below 85%.",g:[["Location slicer",3,"",1],["Headcount",3,"k",1],["Utilization by role",3,"",3],["People table, red below 85%",3,"r",3]]},
+ {t:"Delivery & Risks",d:"On-time % by project, delayed milestones and the risk matrix.",g:[["Open high risks",2,"r",1],["Completed",2,"k",1],["On-time %",2,"k",1],["On-time % by project",3,"",2],["Risk matrix",3,"",2],["Delayed milestones table",6,"r",1]]}
+];
+document.getElementById('pages').innerHTML=pages.map(p=>`<article><h3>${p.t}</h3><div class="wf">${p.g.map(c=>`<div class="${c[2]}" style="grid-column:span ${c[1]};grid-row:span ${c[3]}">${c[0]}</div>`).join('')}</div><p>${p.d}</p></article>`).join('');
+
+const m=[["Jan",110828,107765],["Feb",142674,134713],["Mar",153976,139621],["Apr",150206,144301],["May",183524,163855],["Jun",174886,156666],["Jul",156796,143107],["Aug",144724,135375],["Sep",137308,125942],["Oct",115506,102693],["Nov",100404,31857],["Dec",106780,49723]];
+const mx=183524,k=v=>'$'+Math.round(v/1000)+'K';
+document.getElementById('months').innerHTML=m.map(r=>{const g=r[1]-r[2],hot=g>40000;return `<div class="row${hot?' hot':''}"><span>${r[0]}</span><span class="bars"><i class="a" style="width:${r[1]/mx*100}%"></i><i class="b" style="width:${r[2]/mx*100}%"></i></span><em>${k(g)} gap</em></div>`}).join('');
+
+const pr=[["Post-Silicon Debug Tools",24.7],["Chip Validation Automation",16.9],["Embedded Test Framework",13.9],["Firmware Regression Suite",12.9],["Infotainment QA",12.8],["Board Design Verification",11.6],["EV Controller Software",9.2],["Design Data Migration",8.3]];
+document.getElementById('proj').innerHTML=pr.map((p,i)=>`<div class="prow${i===0?' top':''}"><span>${p[0]}</span><span><i style="width:${p[1]/25*100}%"></i></span><b>${p[1]}%</b></div>`).join('');
+}
+</script>
+</body>
+</html>

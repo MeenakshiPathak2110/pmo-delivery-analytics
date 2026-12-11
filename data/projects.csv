@@ -1,0 +1,9 @@
+project_id,project_name,client_name,business_unit,project_manager,start_date,end_date,contract_value_usd,billing_type
+P101,Chip Validation Automation,Northwind Semiconductors,Semiconductor,Ananya Rao,2025-01-01,2025-12-31,520000,T&M
+P102,Firmware Regression Suite,Northwind Semiconductors,Semiconductor,Ananya Rao,2025-01-01,2025-12-31,380000,T&M
+P103,Post-Silicon Debug Tools,Orion Chip Labs,Semiconductor,Rohit Mehra,2025-02-01,2025-12-31,410000,T&M
+P104,Board Design Verification,Bluepeak Electronics,Electronics,Rohit Mehra,2025-01-01,2025-09-30,260000,Fixed Price
+P105,Embedded Test Framework,Bluepeak Electronics,Electronics,Kavya Iyer,2025-03-01,2025-12-31,300000,T&M
+P106,EV Controller Software,Vertex Mobility,Automotive,Kavya Iyer,2025-01-01,2025-12-31,450000,T&M
+P107,Infotainment QA,Vertex Mobility,Automotive,Arjun Sethi,2025-04-01,2025-12-31,220000,Fixed Price
+P108,Design Data Migration,Orion Chip Labs,Semiconductor,Arjun Sethi,2025-01-01,2025-06-30,150000,Fixed Price

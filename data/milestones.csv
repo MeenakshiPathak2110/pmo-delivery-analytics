@@ -1,0 +1,41 @@
+milestone_id,project_id,milestone_name,planned_date,actual_date,status,delay_days
+M001,P101,Requirements Sign-off,2025-03-09,2025-03-19,Delayed,10
+M002,P101,Design Review,2025-05-21,2025-05-21,On Time,0
+M003,P101,Build Complete,2025-08-02,2025-07-19,On Time,-14
+M004,P101,UAT,2025-10-14,2025-10-14,On Time,0
+M005,P101,Go-Live,2025-12-26,,Open,
+M006,P102,Requirements Sign-off,2025-03-09,2025-03-09,On Time,0
+M007,P102,Design Review,2025-05-21,2025-06-05,Delayed,15
+M008,P102,Build Complete,2025-08-02,2025-08-17,Delayed,15
+M009,P102,UAT,2025-10-14,2025-11-04,Delayed,21
+M010,P102,Go-Live,2025-12-26,,Open,
+M011,P103,Requirements Sign-off,2025-04-03,2025-03-31,On Time,-3
+M012,P103,Design Review,2025-06-09,2025-06-16,Delayed,7
+M013,P103,Build Complete,2025-08-14,2025-08-24,Delayed,10
+M014,P103,UAT,2025-10-20,2025-10-27,Delayed,7
+M015,P103,Go-Live,2025-12-26,,Open,
+M016,P104,Requirements Sign-off,2025-02-19,2025-02-19,On Time,0
+M017,P104,Design Review,2025-04-14,2025-04-24,Delayed,10
+M018,P104,Build Complete,2025-06-08,2025-06-18,Delayed,10
+M019,P104,UAT,2025-08-01,2025-08-05,Delayed,4
+M020,P104,Go-Live,2025-09-25,2025-10-02,Delayed,7
+M021,P105,Requirements Sign-off,2025-04-26,2025-04-26,On Time,0
+M022,P105,Design Review,2025-06-26,2025-06-26,On Time,0
+M023,P105,Build Complete,2025-08-26,2025-09-25,Delayed,30
+M024,P105,UAT,2025-10-26,2025-10-26,On Time,0
+M025,P105,Go-Live,2025-12-26,,Open,
+M026,P106,Requirements Sign-off,2025-03-09,2025-03-13,Delayed,4
+M027,P106,Design Review,2025-05-21,2025-05-21,On Time,0
+M028,P106,Build Complete,2025-08-02,2025-08-06,Delayed,4
+M029,P106,UAT,2025-10-14,2025-09-30,On Time,-14
+M030,P106,Go-Live,2025-12-26,,Open,
+M031,P107,Requirements Sign-off,2025-05-20,2025-06-19,Delayed,30
+M032,P107,Design Review,2025-07-14,2025-07-21,Delayed,7
+M033,P107,Build Complete,2025-09-07,2025-10-07,Delayed,30
+M034,P107,UAT,2025-11-01,2025-11-05,Delayed,4
+M035,P107,Go-Live,2025-12-26,,Open,
+M036,P108,Requirements Sign-off,2025-02-01,2025-02-22,Delayed,21
+M037,P108,Design Review,2025-03-09,2025-03-30,Delayed,21
+M038,P108,Build Complete,2025-04-14,2025-04-11,On Time,-3
+M039,P108,UAT,2025-05-20,2025-05-27,Delayed,7
+M040,P108,Go-Live,2025-06-25,2025-06-11,On Time,-14

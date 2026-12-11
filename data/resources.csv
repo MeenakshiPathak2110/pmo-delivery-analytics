@@ -1,0 +1,41 @@
+resource_id,resource_name,role,location,bill_rate_usd_hr,cost_rate_usd_hr,join_date,status
+R201,Aarav Sharma,Tech Lead,Hyderabad,50,34,2022-04-05,Active
+R202,Diya Pillai,QA Analyst,Bangalore,24,15,2024-07-02,Active
+R203,Ishaan Nair,Engineer,Gurgaon,28,18,2024-10-01,Active
+R204,Meera Pillai,Tech Lead,Pune,50,34,2022-08-19,Active
+R205,Kabir Sharma,Engineer,Gurgaon,28,18,2024-07-11,Active
+R206,Saanvi Nair,Engineer,Hyderabad,28,18,2022-02-13,Active
+R207,Vihaan Joshi,Engineer,Hyderabad,28,18,2022-12-15,Active
+R208,Anika Kapoor,Senior Engineer,Bangalore,38,25,2024-05-27,Active
+R209,Reyansh Joshi,Tech Lead,Gurgaon,50,34,2024-02-02,Active
+R210,Tara Reddy,Tech Lead,Bangalore,50,34,2022-02-13,Active
+R211,Aditya Joshi,Engineer,Gurgaon,28,18,2023-06-07,Active
+R212,Nisha Verma,Tech Lead,Gurgaon,50,34,2024-12-08,Active
+R213,Yash Kapoor,Engineer,Hyderabad,28,18,2024-12-18,Active
+R214,Pooja Joshi,Engineer,Bangalore,28,18,2022-01-26,Active
+R215,Karan Reddy,Senior Engineer,Bangalore,38,25,2022-10-23,Active
+R216,Riya Bose,Senior Engineer,Pune,38,25,2024-08-05,Active
+R217,Dev Nair,Engineer,Hyderabad,28,18,2024-10-14,Active
+R218,Sneha Kapoor,QA Analyst,Hyderabad,24,15,2022-03-17,Active
+R219,Neel Sharma,Senior Engineer,Bangalore,38,25,2022-11-06,Active
+R220,Isha Kapoor,QA Analyst,Bangalore,24,15,2023-07-20,Active
+R221,Manav Pillai,Project Coordinator,Hyderabad,22,14,2024-01-22,Active
+R222,Priya Pillai,QA Analyst,Hyderabad,24,15,2024-06-04,Active
+R223,Siddharth Gupta,Engineer,Pune,28,18,2022-12-24,Active
+R224,Aisha Pillai,Engineer,Gurgaon,28,18,2024-02-28,Active
+R225,Rahul Pillai,Tech Lead,Gurgaon,50,34,2022-06-25,Active
+R226,Zoya Pillai,Engineer,Bangalore,28,18,2024-06-16,Active
+R227,Varun Joshi,Engineer,Hyderabad,28,18,2022-01-08,Active
+R228,Kriti Verma,QA Analyst,Bangalore,24,15,2024-08-27,Active
+R229,Nikhil Pillai,Engineer,Gurgaon,28,18,2022-11-16,Active
+R230,Lavanya Gupta,Project Coordinator,Hyderabad,22,14,2024-10-14,Active
+R231,Harsh Pillai,Project Coordinator,Gurgaon,22,14,2024-05-13,Active
+R232,Simran Joshi,Project Coordinator,Pune,22,14,2024-08-04,Active
+R233,Om Verma,Engineer,Hyderabad,28,18,2022-10-18,Active
+R234,Naina Nair,Engineer,Bangalore,28,18,2022-12-21,Active
+R235,Parth Verma,Engineer,Bangalore,28,18,2023-02-17,Active
+R236,Tanvi Bose,Engineer,Gurgaon,28,18,2024-03-24,Active
+R237,Rudra Malhotra,Project Coordinator,Pune,22,14,2022-08-26,Exited
+R238,Mahi Verma,Senior Engineer,Bangalore,38,25,2024-07-12,Exited
+R239,Ayaan Bose,Senior Engineer,Bangalore,38,25,2024-11-21,Exited
+R240,Esha Kapoor,Engineer,Hyderabad,28,18,2022-04-07,Exited
